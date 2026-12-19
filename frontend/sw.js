@@ -6,8 +6,12 @@ const APP_SHELL = [
   '/static/admin-manifest.webmanifest',
   '/static/icons/player-192.svg',
   '/static/icons/player-512.svg',
+  '/static/icons/player-192.png',
+  '/static/icons/player-512.png',
   '/static/icons/admin-192.svg',
   '/static/icons/admin-512.svg',
+  '/static/icons/admin-192.png',
+  '/static/icons/admin-512.png',
   '/static/pwa.js',
 ];
 
