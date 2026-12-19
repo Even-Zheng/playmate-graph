@@ -30,7 +30,7 @@ Steam 游戏、评论、目录价格和榜单在线人数来自实际采集。�
 - **玩家手机端**：打开 `/`，使用社区推荐、帖子发布、举报、好友申请、私信、游戏推荐和组队等功能。手机浏览器支持时，页面顶部会出现“安装玩家端”按钮，也可以使用浏览器菜单中的“安装应用”或“添加到主屏幕”。仓库的 `mobile/` 目录提供已生成的 Android Capacitor 工程，可编译真正的 Android APK。
 - **管理员电脑端**：打开 `/admin`，继续使用电脑浏览器登录管理台，处理举报、帖子状态和人工推流。管理员端不打包进手机 App。
 
-玩家端 PWA 使用玩家清单、图标和 Service Worker；离线缓存只包含页面、脚本和图标，不缓存 API 返回值、登录令牌、帖子、举报或私信。正式部署建议使用 HTTPS，因为浏览器通常只允许 HTTPS 或 localhost 注册 Service Worker。Android 原生包装的构建步骤见 [`mobile/README.md`](mobile/README.md)。
+玩家端 PWA 使用玩家清单、图标和 Service Worker；离线缓存只包含页面、脚本和图标，不缓存 API 返回值、登录令牌、帖子、举报或私信。若要让普通用户只下载 App 即可使用，必须先把后端部署到公网 HTTPS 地址，并使用持久化存储，不能依赖开发者电脑或局域网。Android 原生包装和公网构建步骤见 [`mobile/README.md`](mobile/README.md) 与 [`mobile/PRODUCTION.md`](mobile/PRODUCTION.md)。
 
 当前本地演示管理员登录信息：账号 `admin`，密码 `admin123`。管理员身份由 `PLAYMATE_ADMIN_USERNAMES=admin` 授权，账号本身需先在站点注册；这组账号密码对应当前演示环境，干净克隆的数据库不会自动包含该账号。公开部署时请使用个人管理员账号和强密码，并妥善配置服务端环境变量，不要复用演示密码。
 
