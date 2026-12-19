@@ -1,6 +1,6 @@
 {
   "name": "玩伴图谱 · 玩家端",
-  "short_name": "玩伴图谱",
+  "short_name": "玩伴玩家",
   "description": "Steam 游戏推荐、社区帖子、好友与私信",
   "lang": "zh-CN",
   "start_url": "/?source=pwa",
@@ -9,6 +9,8 @@
   "background_color": "#0b1220",
   "theme_color": "#0b1220",
   "orientation": "any",
+  "display_override": ["standalone", "minimal-ui"],
+  "categories": ["games", "social"],
   "icons": [
     {"src": "/static/icons/player-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
     {"src": "/static/icons/player-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
