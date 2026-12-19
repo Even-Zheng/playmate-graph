@@ -1,8 +1,6 @@
-import type { CapacitorConfig } from '@capacitor/cli';
-
 const serverUrl = process.env.PLAYMATE_MOBILE_SERVER_URL || 'http://10.0.2.2:8010';
 
-const config: CapacitorConfig = {
+module.exports = {
   appId: 'com.playmate.graph.player',
   appName: '玩伴图谱玩家端',
   webDir: 'www',
@@ -15,5 +13,3 @@ const config: CapacitorConfig = {
     allowMixedContent: false,
   },
 };
-
-export default config;
