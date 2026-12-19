@@ -23,6 +23,15 @@ Steam 游戏、评论、目录价格和榜单在线人数来自实际采集。�
 
 论坛管理员通过服务端环境变量 `PLAYMATE_ADMIN_USERNAMES` 配置，填写一个或多个已注册用户名，以逗号分隔。也可写入项目根目录或其上一级目录的 `.env`。访问 `/admin` 可打开可视化管理台，登录后可查看帖子和举报、发布/隐藏/移除/恢复帖子、设置或取消人工推流。待处理举报列表支持将举报标记为无效、隐藏帖子并结案、移除帖子并结案或恢复帖子并结案；举报只作为待审核线索，帖子是否处理由管理员决定。管理界面已修复举报列表渲染导致的长时间加载问题。API 文档仍可通过 `/docs` 查看。对应接口包括：`GET /api/admin/community/posts` 管理帖子，`PUT /api/admin/community/posts/{id}/status` 发布、隐藏或移除帖子，`PUT /api/admin/community/posts/{id}/feature` 设置人工推流及有效小时数，`GET /api/admin/community/reports` 查看举报，`POST /api/admin/community/reports/{id}/resolve` 将举报标记为无效或处理对应帖子。
 
+## 应用版入口
+
+项目现在以响应式 PWA（渐进式 Web 应用）提供两个应用版本，手机和电脑浏览器均可安装到桌面或主屏幕：
+
+- **玩家端**：打开 `/`，使用社区推荐、帖子发布、举报、好友申请、私信、游戏推荐和组队等功能。浏览器支持时，页面顶部会出现“安装玩家端”按钮；也可以使用浏览器菜单中的“安装应用”或“添加到主屏幕”。
+- **管理员端**：打开 `/admin`，安装时应用名称为“玩伴管理”，登录后使用举报处理、帖子状态管理和人工推流功能。管理员端与玩家端使用独立的应用清单和图标，但共享同一个后端权限系统。
+
+两个入口都使用同一个 FastAPI 服务。安装后仍需保持服务地址可访问；离线缓存只包含页面、脚本和图标，不缓存 API 返回值、登录令牌、帖子、举报或私信。公开部署时建议使用 HTTPS，因为浏览器通常只允许 HTTPS 或 localhost 注册 Service Worker。
+
 当前本地演示管理员登录信息：账号 `admin`，密码 `admin123`。管理员身份由 `PLAYMATE_ADMIN_USERNAMES=admin` 授权，账号本身需先在站点注册；这组账号密码对应当前演示环境，干净克隆的数据库不会自动包含该账号。公开部署时请使用个人管理员账号和强密码，并妥善配置服务端环境变量，不要复用演示密码。
 
 好友与私信接口要求登录：`GET /api/social/users?q=...` 按站内用户 ID、用户名、昵称或 SteamID64 查找，`POST /api/social/friend-requests` 发起好友申请，`GET /api/social/summary` 查看好友和待处理申请，`PUT /api/social/friend-requests/{user_id}` 通过或拒绝申请；只有申请通过后，双方才可使用 `/api/social/friends/{user_id}/messages` 读取和发送消息。好友与消息表会在服务启动时自动创建。

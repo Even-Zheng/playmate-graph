@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="玩伴图谱">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icons/player-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icons/player-192.svg">
 <title>玩伴图谱 · 基于知识图谱的 Steam 游戏推荐与玩家组队</title>
 <style>
   :root{
@@ -26,6 +34,7 @@
   .logo{font-size:19px;font-weight:700;letter-spacing:.5px}
   .logo span{color:var(--acc)}
   .tagline{color:var(--dim);font-size:12.5px}
+  .app-install{font-size:12px!important;padding:7px 10px!important;white-space:nowrap}
   .stats{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
   .stat{text-align:right}
   .stat b{display:block;font-size:17px;color:var(--acc2);font-variant-numeric:tabular-nums}
@@ -297,6 +306,21 @@
   .social-search-results{margin-top:8px}
   @media(max-width:850px){.community-layout,.social-layout{grid-template-columns:1fr}.social-chat{min-height:380px}}
   @media(max-width:1100px){.room-3col{grid-template-columns:1fr}.ai-layout{grid-template-columns:1fr}.ai-sidebar{height:auto}}
+  @media(max-width:650px){
+    header{padding:12px 14px;gap:10px}
+    header .stats{order:3;width:100%;margin-left:0;justify-content:space-between;gap:8px}
+    header .stat{text-align:left}
+    header .tagline{font-size:11px;max-width:245px}
+    nav{padding:10px 14px 0;gap:5px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav button{padding:8px 11px;white-space:nowrap;font-size:12px}
+    main{padding:0 14px 40px}
+    .card{padding:15px;margin-top:12px}
+    input{min-width:0;width:100%}
+    .row input{flex:1 1 100%}
+    .community-layout,.social-layout{gap:10px}
+    .social-messages{min-height:260px;max-height:48vh}
+  }
 </style>
 </head>
 <body>
@@ -381,6 +405,7 @@
   </div>
   <div class="stats" id="stats"></div>
   <div class="header-user" id="header-user-bar"></div>
+  <button id="install-app" class="btn ghost app-install" type="button" hidden>安装玩家端</button>
 </header>
 
 <nav>
@@ -1529,5 +1554,6 @@ $("uid-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doMatch(); }
 <script src="/static/rooms.js"></script>
 <script src="/static/community.js?v=3"></script>
 <script src="/static/social.js?v=1"></script>
+<script src="/static/pwa.js?v=1"></script>
 </body>
 </html>
