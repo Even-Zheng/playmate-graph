@@ -1,4 +1,4 @@
-const CACHE_NAME = 'playmate-graph-shell-v1';
+const CACHE_NAME = 'playmate-graph-shell-v2-ppt-style';
 const APP_SHELL = [
   '/',
   '/admin',

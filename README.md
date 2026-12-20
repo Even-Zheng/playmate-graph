@@ -41,6 +41,14 @@ Steam 游戏、评论、目录价格和榜单在线人数来自实际采集。�
 
 管理员可在 `/admin` 的“应用版本”页发布版本号和更新说明。玩家端启动时会检查 `GET /api/app/version`，检测到新版本后显示“立即更新”按钮；当前 APK 通过服务器加载网页资源，因此网页、社区和聊天功能更新后用户刷新即可获得新版本，不需要重新安装 APK。若修改了 Android 原生代码或需要发布新的 APK 文件，仍需构建并提供新的 APK 地址，版本页可填写可选的 APK 下载地址。
 
+### 视觉主题
+
+用户端、管理员端、评价分析页和 Android 启动画面采用统一的演示模板风格：黑色背景、米棕色强调色、黑白高对比、粗标题、大留白和细边框。该主题只借鉴版式和视觉层级，不包含模板中的示例图片或示例文字。重新构建玩家 APK：
+
+```powershell
+.\mobile\build-player-apk.ps1 -ServerUrl "http://43.110.53.68" -BuildType debug
+```
+
 玩家端顶部的“版本记录”按钮通过 `GET /api/app/releases` 展示历史版本、发布时间、更新说明和 APK 下载地址。管理员发布新版本后，玩家端可以直接刷新网页资源获取更新；原生 Android 代码变化仍需发布新的 APK。
 
 玩家端 PWA 使用玩家清单、图标和 Service Worker；离线缓存只包含页面、脚本和图标，不缓存 API 返回值、登录令牌、帖子、举报或私信。若要让普通用户只下载 App 即可使用，必须先把后端部署到公网 HTTPS 地址，并使用持久化存储，不能依赖开发者电脑或局域网。Android 原生包装和公网构建步骤见 [`mobile/README.md`](mobile/README.md) 与 [`mobile/PRODUCTION.md`](mobile/PRODUCTION.md)。
