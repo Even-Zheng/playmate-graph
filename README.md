@@ -27,12 +27,20 @@ Steam 游戏、评论、目录价格和榜单在线人数来自实际采集。�
 
 项目现在提供**玩家端手机应用**和**电脑管理员网页**两个使用端：
 
-- **玩家手机端**：打开 `/`，使用社区推荐、帖子发布、举报、好友申请、私信、游戏推荐和组队等功能。手机浏览器支持时，页面顶部会出现“安装玩家端”按钮，也可以使用浏览器菜单中的“安装应用”或“添加到主屏幕”。仓库的 `mobile/` 目录提供已生成的 Android Capacitor 工程，可编译真正的 Android APK。
-- **管理员电脑端**：打开 `/admin`，继续使用电脑浏览器登录管理台，处理举报、帖子状态和人工推流。管理员端不打包进手机 App。
+- **玩家手机端**：打开部署服务器的 `/`，使用社区推荐、帖子发布、举报、好友申请、私信、游戏推荐和组队等功能。手机浏览器支持时，页面顶部会出现“安装玩家端”按钮，也可以使用浏览器菜单中的“安装应用”或“添加到主屏幕”。仓库的 `mobile/` 目录提供 Android Capacitor 工程，可编译真正的 Android APK。
+- **管理员电脑端**：打开部署服务器的 `/admin`，继续使用电脑浏览器登录管理台，处理举报、帖子状态和人工推流。管理员端不打包进手机 App。
+
+当前负责人提供的服务器地址为 `http://43.110.53.68`：
+
+- 玩家网页和 APK 后端地址：<http://43.110.53.68/>
+- 管理员管理台：<http://43.110.53.68/admin>
+- 健康检查：<http://43.110.53.68/api/health>
+
+玩家 APK 已按该服务器地址配置。需要重新构建时，在仓库根目录执行 `.\mobile\build-player-apk.ps1 -ServerUrl "http://43.110.53.68" -BuildType debug`，构建说明见 [`mobile/README.md`](mobile/README.md) 和 [`mobile/PRODUCTION.md`](mobile/PRODUCTION.md)。当前地址使用 HTTP，公开正式发布前应切换到 HTTPS 域名，并为后端配置持久化数据库和随机 JWT 密钥。
 
 玩家端 PWA 使用玩家清单、图标和 Service Worker；离线缓存只包含页面、脚本和图标，不缓存 API 返回值、登录令牌、帖子、举报或私信。若要让普通用户只下载 App 即可使用，必须先把后端部署到公网 HTTPS 地址，并使用持久化存储，不能依赖开发者电脑或局域网。Android 原生包装和公网构建步骤见 [`mobile/README.md`](mobile/README.md) 与 [`mobile/PRODUCTION.md`](mobile/PRODUCTION.md)。
 
-当前本地演示管理员登录信息：账号 `admin`，密码 `admin123`。管理员身份由 `PLAYMATE_ADMIN_USERNAMES=admin` 授权，账号本身需先在站点注册；这组账号密码对应当前演示环境，干净克隆的数据库不会自动包含该账号。公开部署时请使用个人管理员账号和强密码，并妥善配置服务端环境变量，不要复用演示密码。
+管理员身份由 `PLAYMATE_ADMIN_USERNAMES=admin` 授权，账号本身需先在站点注册。当前服务器的管理员账号由项目负责人提供，密码不写入仓库；请通过安全渠道获取或在部署环境中重置。干净克隆的数据库不会自动包含该账号，公开部署时请使用强密码并妥善配置服务端环境变量。
 
 好友与私信接口要求登录：`GET /api/social/users?q=...` 按站内用户 ID、用户名、昵称或 SteamID64 查找，`POST /api/social/friend-requests` 发起好友申请，`GET /api/social/summary` 查看好友和待处理申请，`PUT /api/social/friend-requests/{user_id}` 通过或拒绝申请；只有申请通过后，双方才可使用 `/api/social/friends/{user_id}/messages` 读取和发送消息。好友与消息表会在服务启动时自动创建。
 
