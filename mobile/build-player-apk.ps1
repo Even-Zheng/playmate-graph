@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory=$true)][ValidatePattern('^https://')][string]$ServerUrl,
+    [Parameter(Mandatory=$true)][ValidatePattern('^https?://')][string]$ServerUrl,
     [ValidateSet('debug','release')][string]$BuildType = 'debug'
 )
 $ErrorActionPreference = 'Stop'
@@ -8,6 +8,7 @@ $androidRoot = Join-Path $mobileRoot 'android'
 $env:PLAYMATE_MOBILE_SERVER_URL = $ServerUrl.TrimEnd('/')
 $env:JAVA_HOME = if ($env:JAVA_HOME) { $env:JAVA_HOME } else { 'C:\Program Files\Android\Android Studio\jbr' }
 $env:ANDROID_HOME = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { Join-Path $env:LOCALAPPDATA 'Android\Sdk' }
+if ($ServerUrl -notmatch '^https://') { Write-Warning '当前服务器使用 HTTP；正式公开分发建议改用 HTTPS。' }
 if (!(Test-Path (Join-Path $env:JAVA_HOME 'bin\java.exe'))) { throw "找不到 JDK：$env:JAVA_HOME" }
 if (!(Test-Path (Join-Path $env:ANDROID_HOME 'platforms'))) { throw "找不到 Android SDK：$env:ANDROID_HOME" }
 Push-Location $mobileRoot

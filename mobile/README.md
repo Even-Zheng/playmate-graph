@@ -29,10 +29,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\start-local.ps1
 
 App 只加载玩家端页面；管理员权限仍由后端接口校验，管理员继续在电脑端 `/admin` 登录和处理举报、帖子状态、人工推流。
 
-面向普通用户分发时，不能使用局域网地址。请先部署公网 HTTPS 后端，再运行：
+面向普通用户分发时，不能使用局域网地址。当前负责人提供的服务器地址是 `http://43.110.53.68`，可运行：
 
 ```powershell
-.\build-player-apk.ps1 -ServerUrl "https://你的公网域名" -BuildType debug
+.\build-player-apk.ps1 -ServerUrl "http://43.110.53.68" -BuildType debug
 ```
 
 公网部署和持久化数据库要求见 [PRODUCTION.md](PRODUCTION.md)。

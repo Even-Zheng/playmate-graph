@@ -1,4 +1,4 @@
-const serverUrl = process.env.PLAYMATE_MOBILE_SERVER_URL || 'http://10.0.2.2:8010';
+const serverUrl = process.env.PLAYMATE_MOBILE_SERVER_URL || 'http://43.110.53.68';
 
 module.exports = {
   appId: 'com.playmate.graph.player',
