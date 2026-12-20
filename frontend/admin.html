@@ -62,6 +62,7 @@
             <div class="toolbar" style="margin-top:10px"><input id="release-version" name="version" placeholder="版本号，例如 1.1.0" maxlength="32" required style="max-width:220px"><input id="release-apk-url" name="apk_url" placeholder="可选：APK 下载地址" maxlength="500"></div>
             <textarea id="release-notes" name="notes" placeholder="版本说明（可选）" maxlength="2000" style="margin-top:10px"></textarea>
             <button class="btn primary" type="submit" style="margin-top:10px">发布版本</button>
+            <div id="release-form-status" class="status" role="status" style="margin-top:8px"></div>
           </form>
           <div id="release-current" class="item" style="margin-top:12px"></div>
           <div id="release-history" class="list"></div>
@@ -70,6 +71,6 @@
       </div>
     </section>
   </main>
-  <script src="/static/community-admin.js?v=2"></script>
+  <script src="/static/community-admin.js?v=3"></script>
 </body>
 </html>

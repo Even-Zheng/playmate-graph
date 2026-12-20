@@ -274,7 +274,10 @@
   $('release-form').addEventListener('submit', async event => {
     event.preventDefault();
     const button = event.target.querySelector('button[type="submit"]');
+    const status = $('release-form-status');
     button.disabled = true;
+    status.className = 'status';
+    status.textContent = '正在发布版本…';
     try {
       await api('/api/admin/app/releases', {
         method: 'POST',
@@ -286,10 +289,10 @@
       });
       $('release-form').reset();
       await loadAll();
-      $('workspace-status').textContent = '应用版本已发布，玩家端下次打开时会收到更新提示。';
+      status.textContent = '应用版本已发布，玩家端下次打开时会收到更新提示。';
     } catch (error) {
-      $('workspace-status').textContent = error.message;
-      $('workspace-status').classList.add('error');
+      status.textContent = '发布失败：' + error.message;
+      status.classList.add('error');
     } finally { button.disabled = false; }
   });
 
