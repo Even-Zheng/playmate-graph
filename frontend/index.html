@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#11100f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,24 +14,24 @@
 <title>玩伴图谱 · 基于知识图谱的 Steam 游戏推荐与玩家组队</title>
 <style>
   :root{
-    --bg:#0b1220; --panel:#121b2e; --panel2:#18243c;
-    --line:#243252; --txt:#e8eefc; --dim:#8ba0c4;
-    --acc:#4f8cff; --acc2:#22d3a6; --warn:#ffb347; --bad:#ff6b6b;
+    --bg:#11100f; --panel:#1b1918; --panel2:#24201e;
+    --line:#403833; --txt:#f8f8f8; --dim:#b7aaa0;
+    --acc:#bd9577; --acc2:#d8b69a; --warn:#e2b56d; --bad:#e7867d;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
-    background:radial-gradient(1200px 600px at 15% -10%,#16233d 0%,var(--bg) 55%);
+    font-family:"Lato","Segoe UI","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1100px 560px at 8% -12%,#30251f 0%,var(--bg) 58%);
     color:var(--txt);min-height:100vh;padding-bottom:env(safe-area-inset-bottom);
   }
   a{color:var(--acc);text-decoration:none}
   header{
     padding:18px 28px;border-bottom:1px solid var(--line);
     display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-    background:rgba(11,18,32,.85);backdrop-filter:blur(8px);
+    background:rgba(17,16,15,.9);backdrop-filter:blur(12px);
     position:sticky;top:0;z-index:50;
   }
-  .logo{font-size:19px;font-weight:700;letter-spacing:.5px}
+  .logo{font-size:20px;font-weight:900;letter-spacing:.8px}
   .logo span{color:var(--acc)}
   .tagline{color:var(--dim);font-size:12.5px}
   .app-install{font-size:12px!important;padding:7px 10px!important;white-space:nowrap}
@@ -43,11 +43,11 @@
   nav{display:flex;gap:6px;padding:14px 28px 0;flex-wrap:wrap}
   nav button{
     background:transparent;border:1px solid var(--line);color:var(--dim);
-    padding:8px 16px;border-radius:9px 9px 0 0;cursor:pointer;font-size:13px;
+    padding:9px 16px;border-radius:3px 3px 0 0;cursor:pointer;font-size:13px;
     transition:.15s;
   }
   nav button:hover{color:var(--txt);border-color:var(--acc)}
-  nav button.on{background:var(--panel);color:var(--acc);border-color:var(--line);
+  nav button.on{background:var(--panel);color:var(--acc);border-color:var(--acc);
     border-bottom-color:var(--panel);font-weight:600}
 
   main{padding:0 28px 60px}
@@ -56,25 +56,25 @@
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
   .card{
-    background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:20px;margin-top:18px;
+    background:rgba(27,25,24,.94);border:1px solid var(--line);border-radius:4px;
+    padding:22px;margin-top:20px;box-shadow:0 14px 36px rgba(0,0,0,.18);
   }
   .card h2{font-size:15px;margin-bottom:14px;color:var(--txt);
     display:flex;align-items:center;gap:8px}
-  .card h2::before{content:"";width:3px;height:15px;background:var(--acc);
-    border-radius:2px}
+  .card h2::before{content:"";width:4px;height:18px;background:var(--acc);
+    border-radius:0}
   .muted{color:var(--dim);font-size:12.5px;line-height:1.7}
 
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   input,select,button.btn{
     background:var(--panel2);border:1px solid var(--line);color:var(--txt);
-    padding:10px 14px;border-radius:9px;font-size:13.5px;outline:none;
+    padding:11px 14px;border-radius:3px;font-size:13.5px;outline:none;
     font-family:inherit;
   }
   input:focus,select:focus{border-color:var(--acc)}
   input{min-width:260px}
   button.btn{cursor:pointer;background:var(--acc);border-color:var(--acc);
-    color:#fff;font-weight:600;transition:.15s}
+    color:#15110f;font-weight:800;transition:.15s}
   button.btn:hover{filter:brightness(1.12)}
   button.btn.ghost{background:transparent;color:var(--dim);border-color:var(--line)}
   button.btn.ghost:hover{color:var(--txt);border-color:var(--acc)}
@@ -82,16 +82,16 @@
   .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
   .chip{
     background:var(--panel2);border:1px solid var(--line);color:var(--dim);
-    padding:5px 11px;border-radius:20px;font-size:12px;cursor:pointer;
+    padding:6px 12px;border-radius:3px;font-size:12px;cursor:pointer;
     transition:.15s;user-select:none;
   }
   .chip:hover{border-color:var(--acc2);color:var(--txt)}
-  .chip.on{background:rgba(79,140,255,.18);border-color:var(--acc);
+  .chip.on{background:rgba(189,149,119,.18);border-color:var(--acc);
     color:var(--acc);font-weight:600}
 
   .list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
   .item{
-    background:var(--panel2);border:1px solid var(--line);border-radius:11px;
+    background:var(--panel2);border:1px solid var(--line);border-radius:4px;
     padding:13px 16px;display:flex;gap:14px;align-items:center;
     transition:.18s;
   }
