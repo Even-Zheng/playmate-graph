@@ -35,11 +35,11 @@
 
     <section id="workspace" class="hidden">
       <div class="panel">
-        <div class="item-head"><div><h1>社区管理工作台</h1><p class="sub">处理举报、维护帖子状态，并把优质内容推到推荐流。</p></div><div class="grow"></div><button id="refresh" class="btn" type="button">刷新数据</button></div>
-        <div class="stats" style="margin-top:15px"><span class="stat"><b id="post-count">0</b>条帖子</span><span class="stat"><b id="report-count">0</b>条待处理举报</span><span class="stat">推流只影响推荐/热门排序</span></div>
+        <div class="item-head"><div><h1>社区管理工作台</h1><p class="sub">处理帖子和聊天举报，维护账号状态，并把优质内容推到推荐流。</p></div><div class="grow"></div><button id="refresh" class="btn" type="button">刷新数据</button></div>
+        <div class="stats" style="margin-top:15px"><span class="stat"><b id="post-count">0</b>条帖子</span><span class="stat"><b id="report-count">0</b>条待处理帖子举报</span><span class="stat"><b id="chat-report-count">0</b>条待处理聊天举报</span><span class="stat">推流只影响推荐/热门排序</span></div>
       </div>
       <div class="panel" style="margin-top:14px">
-        <div class="tabs"><button class="tab on" data-tab="reports" type="button">待处理举报</button><button class="tab" data-tab="posts" type="button">帖子管理</button></div>
+        <div class="tabs"><button class="tab on" data-tab="reports" type="button">帖子举报</button><button class="tab" data-tab="chat-reports" type="button">聊天举报</button><button class="tab" data-tab="users" type="button">账号处罚</button><button class="tab" data-tab="posts" type="button">帖子管理</button><button class="tab" data-tab="release" type="button">应用版本</button></div>
         <section id="reports-view">
           <div class="toolbar"><label class="sub" for="report-filter">举报状态</label><select id="report-filter" style="width:180px"><option value="pending">待处理</option><option value="resolved">已处理</option><option value="dismissed">已驳回</option><option value="all">全部</option></select><span class="sub">举报只作为审核线索，不会自动下架帖子。</span></div>
           <div id="reports-list" class="list"><div class="empty">正在加载举报…</div></div>
@@ -47,6 +47,24 @@
         <section id="posts-view" class="hidden">
           <div class="toolbar"><select id="post-filter" style="width:170px"><option value="all">全部状态</option><option value="published">已发布</option><option value="hidden">已隐藏</option><option value="removed">已移除</option></select><input id="post-search" placeholder="搜索标题、正文或作者"><button id="search-posts" class="btn" type="button">搜索</button></div>
           <div id="posts-list" class="list"><div class="empty">正在加载帖子…</div></div>
+        </section>
+        <section id="chat-reports-view" class="hidden">
+          <div class="toolbar"><label class="sub" for="chat-report-filter">举报状态</label><select id="chat-report-filter" style="width:180px"><option value="pending">待处理</option><option value="resolved">已处理</option><option value="dismissed">已驳回</option><option value="all">全部</option></select><span class="sub">可对被举报用户发出警告或限时封禁。</span></div>
+          <div id="chat-reports-list" class="list"><div class="empty">正在加载聊天举报…</div></div>
+        </section>
+        <section id="users-view" class="hidden">
+          <div class="toolbar"><select id="user-filter" style="width:180px"><option value="banned">当前封禁</option><option value="warned">有警告记录</option><option value="all">全部用户</option></select><button id="search-users" class="btn" type="button">刷新账号</button></div>
+          <div id="users-list" class="list"><div class="empty">正在加载账号…</div></div>
+        </section>
+        <section id="release-view" class="hidden">
+          <form id="release-form" class="item">
+            <h3>发布玩家端版本</h3><p class="note">发布后玩家端会在下次打开或刷新时提示更新。当前 APK 加载服务器网页，网页功能更新无需重新安装 APK。</p>
+            <div class="toolbar" style="margin-top:10px"><input id="release-version" name="version" placeholder="版本号，例如 1.1.0" maxlength="32" required style="max-width:220px"><input id="release-apk-url" name="apk_url" placeholder="可选：APK 下载地址" maxlength="500"></div>
+            <textarea id="release-notes" name="notes" placeholder="版本说明（可选）" maxlength="2000" style="margin-top:10px"></textarea>
+            <button class="btn primary" type="submit" style="margin-top:10px">发布版本</button>
+          </form>
+          <div id="release-current" class="item" style="margin-top:12px"></div>
+          <div id="release-history" class="list"></div>
         </section>
         <div id="workspace-status" class="status" role="status" style="margin-top:12px"></div>
       </div>

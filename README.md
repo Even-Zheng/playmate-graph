@@ -16,12 +16,12 @@
 | 图谱社区 | 浏览游戏相似关系和 GraphFrames 标签传播发现的社区。可以旋转、缩放图谱并查看游戏详情。 |
 | Steam 在线人数榜 | 定时从 Steam 获取在线人数，Spark Structured Streaming 按最新一轮人数排行，并展示最近 12 轮内的采样趋势。 |
 | 社区帖子与个性化推荐 | 登录用户可发布游戏帖子、关联游戏和兴趣标签，浏览推荐/最新/热门信息流，点赞、评论和举报。推荐综合账号偏好标签、已拥有或想玩的游戏标签、互动热度、管理员人工推流权重与发布时间。帖子作者可直接发起好友申请。管理员可通过受保护的后端接口处理举报、隐藏/恢复帖子和设置推流期限。 |
-| 好友与私信 | 按站内用户 ID、用户名、昵称或 SteamID64 搜索玩家，或从社区帖子作者处申请添加好友；对方通过后双方可私信，聊天记录只对好友开放，并通过短间隔轮询更新。 |
+| 好友与私信 | 按站内用户 ID、用户名、昵称或 SteamID64 搜索玩家，或从社区帖子作者处申请添加好友；对方通过后双方可私信，聊天记录只对好友开放，并通过短间隔轮询更新。收到违规消息时可直接举报，管理员可审核后给予警告、限时封禁或解封。 |
 | 商店详情 | 查看 Steam 玩家评论，或打开游戏的 Steam 商店页。 |
 
 Steam 游戏、评论、目录价格和榜单在线人数来自实际采集。组队演示使用合成玩家画像和游玩交互。
 
-论坛管理员通过服务端环境变量 `PLAYMATE_ADMIN_USERNAMES` 配置，填写一个或多个已注册用户名，以逗号分隔。也可写入项目根目录或其上一级目录的 `.env`。访问 `/admin` 可打开可视化管理台，登录后可查看帖子和举报、发布/隐藏/移除/恢复帖子、设置或取消人工推流。待处理举报列表支持将举报标记为无效、隐藏帖子并结案、移除帖子并结案或恢复帖子并结案；举报只作为待审核线索，帖子是否处理由管理员决定。管理界面已修复举报列表渲染导致的长时间加载问题。API 文档仍可通过 `/docs` 查看。对应接口包括：`GET /api/admin/community/posts` 管理帖子，`PUT /api/admin/community/posts/{id}/status` 发布、隐藏或移除帖子，`PUT /api/admin/community/posts/{id}/feature` 设置人工推流及有效小时数，`GET /api/admin/community/reports` 查看举报，`POST /api/admin/community/reports/{id}/resolve` 将举报标记为无效或处理对应帖子。
+论坛管理员通过服务端环境变量 `PLAYMATE_ADMIN_USERNAMES` 配置，填写一个或多个已注册用户名，以逗号分隔。也可写入项目根目录或其上一级目录的 `.env`。访问 `/admin` 可打开可视化管理台，登录后可查看帖子和聊天举报、发布/隐藏/移除/恢复帖子、设置或取消人工推流、发布玩家端版本、警告用户、限时封禁和解封。聊天举报处理会记录管理员、处理时间、警告次数或封禁到期时间。API 文档仍可通过 `/docs` 查看。对应接口包括：`GET /api/admin/community/posts` 管理帖子，`PUT /api/admin/community/posts/{id}/status` 发布、隐藏或移除帖子，`PUT /api/admin/community/posts/{id}/feature` 设置人工推流及有效小时数，`GET /api/admin/community/reports` 查看帖子举报，`POST /api/admin/community/reports/{id}/resolve` 处理帖子举报，`POST /api/social/messages/{id}/report` 提交聊天消息举报，`GET /api/admin/social/reports` 和 `POST /api/admin/social/reports/{id}/resolve` 审核聊天举报，`GET /api/admin/social/users` 查看处罚账号，`POST /api/admin/social/users/{id}/unban` 解封账号。
 
 ## 应用版入口
 
@@ -37,6 +37,9 @@ Steam 游戏、评论、目录价格和榜单在线人数来自实际采集。�
 - 健康检查：<http://43.110.53.68/api/health>
 
 玩家 APK 已按该服务器地址配置。需要重新构建时，在仓库根目录执行 `.\mobile\build-player-apk.ps1 -ServerUrl "http://43.110.53.68" -BuildType debug`，构建说明见 [`mobile/README.md`](mobile/README.md) 和 [`mobile/PRODUCTION.md`](mobile/PRODUCTION.md)。当前地址使用 HTTP，公开正式发布前应切换到 HTTPS 域名，并为后端配置持久化数据库和随机 JWT 密钥。
+玩家 APK 已按该服务器地址配置。需要重新构建时，在仓库根目录执行 `.\mobile\build-player-apk.ps1 -ServerUrl "http://43.110.53.68" -BuildType debug`，构建说明见 [`mobile/README.md`](mobile/README.md) 和 [`mobile/PRODUCTION.md`](mobile/PRODUCTION.md)。当前地址使用 HTTP，公开正式发布前应切换到 HTTPS 域名，并为后端配置持久化数据库和随机 JWT 密钥。
+
+管理员可在 `/admin` 的“应用版本”页发布版本号和更新说明。玩家端启动时会检查 `GET /api/app/version`，检测到新版本后显示“立即更新”按钮；当前 APK 通过服务器加载网页资源，因此网页、社区和聊天功能更新后用户刷新即可获得新版本，不需要重新安装 APK。若修改了 Android 原生代码或需要发布新的 APK 文件，仍需构建并提供新的 APK 地址，版本页可填写可选的 APK 下载地址。
 
 玩家端 PWA 使用玩家清单、图标和 Service Worker；离线缓存只包含页面、脚本和图标，不缓存 API 返回值、登录令牌、帖子、举报或私信。若要让普通用户只下载 App 即可使用，必须先把后端部署到公网 HTTPS 地址，并使用持久化存储，不能依赖开发者电脑或局域网。Android 原生包装和公网构建步骤见 [`mobile/README.md`](mobile/README.md) 与 [`mobile/PRODUCTION.md`](mobile/PRODUCTION.md)。
 

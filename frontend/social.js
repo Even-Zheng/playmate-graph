@@ -85,10 +85,31 @@
     const box = $('social-messages');
     if (box.querySelector(`[data-message-id="${CSS.escape(String(message.id))}"]`)) return;
     const mine = Number(message.sender_id) === Number(auth.getUser()?.id);
-    const html = `<div class="social-message${mine ? ' mine' : ''}" data-message-id="${message.id}">${esc(message.body)}<time>${esc(new Date(message.created_at).toLocaleString('zh-CN'))}</time></div>`;
+    const report = mine ? '' : `<button type="button" class="message-report" data-message-report="${message.id}">举报</button>`;
+    const html = `<div class="social-message${mine ? ' mine' : ''}" data-message-id="${message.id}">${esc(message.body)}<time>${esc(new Date(message.created_at).toLocaleString('zh-CN'))}</time>${report}</div>`;
     if (!box.querySelector('.social-message')) box.innerHTML = '';
     box.insertAdjacentHTML('beforeend', html);
     lastMessageId = Math.max(lastMessageId, Number(message.id) || 0);
+  }
+
+  async function reportMessage(messageId) {
+    const reason = window.prompt('请输入举报原因：spam 垃圾广告、abuse 违规内容、harassment 骚扰、threat 威胁、other 其他', 'harassment');
+    if (!reason) return;
+    const allowed = new Set(['spam', 'abuse', 'harassment', 'threat', 'other']);
+    const normalized = reason.trim().toLowerCase();
+    if (!allowed.has(normalized)) {
+      setStatus('举报原因无效，请使用提示中的英文代码。', true);
+      return;
+    }
+    const details = window.prompt('可补充说明（可留空）：', '') || '';
+    try {
+      await request(`/api/social/messages/${messageId}/report`, {
+        method: 'POST', body: JSON.stringify({reason: normalized, details}),
+      });
+      setStatus('举报已提交，等待管理员审核。');
+    } catch (error) {
+      setStatus(error.message, true);
+    }
   }
 
   async function loadMessages(initial = false) {
@@ -186,6 +207,8 @@
     const add = event.target.closest('[data-friend-add]');
     const open = event.target.closest('[data-chat-open]');
     const gotoInbox = event.target.closest('[data-goto-inbox]');
+    const report = event.target.closest('[data-message-report]');
+    if (report) reportMessage(Number(report.dataset.messageReport));
     if (add) addFriend(add.dataset.friendAdd, add);
     if (open) {
       const id = Number(open.dataset.chatOpen);
