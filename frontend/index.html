@@ -304,6 +304,11 @@
   .social-message.mine{align-self:flex-end;background:rgba(79,140,255,.2);border:1px solid rgba(79,140,255,.35)}
   .social-message time{display:block;font-size:10px;color:var(--dim);margin-top:4px}
   .message-report{border:0;background:transparent;color:var(--dim);font-size:10px;padding:0;margin-top:4px;cursor:pointer}.message-report:hover{color:var(--bad)}
+  #social-report-dialog{width:min(460px,calc(100vw - 28px));margin:auto;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt)}
+  #social-report-dialog::backdrop{background:rgba(0,0,0,.72)}
+  #release-history-dialog{width:min(620px,calc(100vw - 28px));max-height:85vh;margin:auto;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt)}
+  #release-history-dialog::backdrop{background:rgba(0,0,0,.72)}
+  .release-history-item{padding:12px 0;border-top:1px solid var(--line)}
   .social-search-results{margin-top:8px}
   @media(max-width:850px){.community-layout,.social-layout{grid-template-columns:1fr}.social-chat{min-height:380px}}
   @media(max-width:1100px){.room-3col{grid-template-columns:1fr}.ai-layout{grid-template-columns:1fr}.ai-sidebar{height:auto}}
@@ -407,6 +412,7 @@
   <div class="stats" id="stats"></div>
   <div class="header-user" id="header-user-bar"></div>
   <button id="install-app" class="btn ghost app-install" type="button" hidden>安装玩家端</button>
+  <button id="app-history-button" class="btn ghost" type="button">版本记录</button>
 </header>
 
 <nav>
@@ -897,6 +903,36 @@
     <label class="muted">排序 <select id="review-sort"><option value="helpful">最有帮助</option><option value="recent">最新发布</option></select></label>
   </div>
   <div id="review-content" aria-live="polite"></div>
+</dialog>
+
+<dialog id="social-report-dialog" aria-labelledby="social-report-title">
+  <form id="social-report-form" method="dialog">
+    <h2 id="social-report-title">举报聊天消息</h2>
+    <p class="muted">请选择举报原因，管理员审核后会处理。</p>
+    <label class="muted" for="social-report-reason">举报原因</label>
+    <select id="social-report-reason" required style="width:100%;margin-top:6px">
+      <option value="spam">垃圾广告</option>
+      <option value="abuse">违规内容</option>
+      <option value="harassment">骚扰或仇恨</option>
+      <option value="threat">威胁</option>
+      <option value="other">其他</option>
+    </select>
+    <label class="muted" for="social-report-details" style="display:block;margin-top:12px">补充说明（可选）</label>
+    <textarea id="social-report-details" maxlength="1000" placeholder="请描述具体情况" style="width:100%;margin-top:6px;min-height:90px"></textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button type="button" class="btn ghost" id="social-report-cancel">取消</button>
+      <button type="submit" class="btn">提交举报</button>
+    </div>
+    <div id="social-report-status" class="muted" role="status" style="margin-top:8px"></div>
+  </form>
+</dialog>
+
+<dialog id="release-history-dialog" aria-labelledby="release-history-title">
+  <div class="review-head">
+    <div><h2 id="release-history-title">应用版本更新记录</h2><p class="muted">查看管理员发布的版本说明。</p></div>
+    <button type="button" class="btn ghost" id="release-history-close">关闭</button>
+  </div>
+  <div id="release-history-content" aria-live="polite"><div class="loading">正在读取版本记录…</div></div>
 </dialog>
 
 <dialog id="game-detail-dialog" aria-labelledby="game-detail-title">
@@ -1554,7 +1590,7 @@ $("uid-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doMatch(); }
 <script src="/static/ai-assistant.js"></script>
 <script src="/static/rooms.js"></script>
 <script src="/static/community.js?v=3"></script>
-<script src="/static/social.js?v=1"></script>
-<script src="/static/pwa.js?v=1"></script>
+<script src="/static/social.js?v=2"></script>
+<script src="/static/pwa.js?v=2"></script>
 </body>
 </html>

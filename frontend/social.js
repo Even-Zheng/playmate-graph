@@ -15,6 +15,7 @@
   let summaryPollBusy = false;
   let summaryTimer = null;
   let messageTimer = null;
+  let reportingMessageId = null;
 
   const request = (path, options = {}) => auth.authJson(path, options);
   const isSocialView = () => $('v-social').classList.contains('on');
@@ -112,6 +113,38 @@
     }
   }
 
+  function openReportDialog(messageId) {
+    reportingMessageId = Number(messageId);
+    const dialog = $('social-report-dialog');
+    $('social-report-reason').value = 'harassment';
+    $('social-report-details').value = '';
+    $('social-report-status').textContent = '';
+    $('social-report-status').classList.remove('err');
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+
+  async function submitMessageReport(event) {
+    event.preventDefault();
+    if (!reportingMessageId) return;
+    const submit = event.target.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    $('social-report-status').textContent = '正在提交…';
+    try {
+      await request('/api/social/messages/' + reportingMessageId + '/report', {
+        method: 'POST',
+        body: JSON.stringify({reason: $('social-report-reason').value, details: $('social-report-details').value.trim()}),
+      });
+      $('social-report-dialog').close();
+      setStatus('举报已提交，等待管理员审核。');
+    } catch (error) {
+      $('social-report-status').textContent = error.message;
+      $('social-report-status').classList.add('err');
+    } finally {
+      submit.disabled = false;
+    }
+  }
+
   async function loadMessages(initial = false) {
     if (!selectedFriend || messagePollBusy) return;
     messagePollBusy = true;
@@ -190,6 +223,9 @@
     if (query) searchUsers(query);
   });
 
+  $('social-report-form').addEventListener('submit', submitMessageReport);
+  $('social-report-cancel').addEventListener('click', () => $('social-report-dialog').close());
+
   document.querySelector('nav [data-view="social"]')?.addEventListener('click', () => {
     loadSummary();
     clearInterval(summaryTimer);
@@ -208,7 +244,7 @@
     const open = event.target.closest('[data-chat-open]');
     const gotoInbox = event.target.closest('[data-goto-inbox]');
     const report = event.target.closest('[data-message-report]');
-    if (report) reportMessage(Number(report.dataset.messageReport));
+    if (report) openReportDialog(Number(report.dataset.messageReport));
     if (add) addFriend(add.dataset.friendAdd, add);
     if (open) {
       const id = Number(open.dataset.chatOpen);

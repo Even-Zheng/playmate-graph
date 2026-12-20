@@ -41,6 +41,17 @@ def current_release():
     return {"ok": True, "data": _release_payload(row)}
 
 
+@router.get("/releases")
+def public_release_history(limit: int = Query(50, ge=1, le=100)):
+    with get_conn() as conn:
+        rows = conn.execute(
+            """SELECT id,version,notes,apk_url,published_at
+               FROM app_releases ORDER BY id DESC LIMIT ?""",
+            (limit,),
+        ).fetchall()
+    return {"ok": True, "data": {"items": [dict(row) for row in rows]}}
+
+
 @admin_router.get("/api/admin/app/releases")
 def list_releases(
     limit: int = Query(20, ge=1, le=100),
